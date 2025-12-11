@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Learn JavaScript: All Features & Functions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .output {
+            color: #2980b9;
+            margin-bottom: 20px;
+        }
+
+        button {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>JavaScript Features & Functions Demo</h1>
+    <p>Click the buttons to see JavaScript features in action. Check the output below each section.</p>
+
+    <h2>1. Variables & Data Types</h2>
+    <button onclick="variablesDemo()">Run Demo</button>
+    <div class="output" id="output1"></div>
+
+    <h2>2. Functions (Declaration, Expression, Arrow)</h2>
+    <button onclick="functionsDemo()">Run Demo</button>
+    <div class="output" id="output2"></div>
+
+    <h2>3. Control Structures (if, switch, loops)</h2>
+    <button onclick="controlDemo()">Run Demo</button>
+    <div class="output" id="output3"></div>
+
+    <h2>4. Objects & Arrays</h2>
+    <button onclick="objectsDemo()">Run Demo</button>
+    <div class="output" id="output4"></div>
+
+    <h2>5. DOM Manipulation</h2>
+    <button onclick="domDemo()">Run Demo</button>
+    <div class="output" id="output5"></div>
+
+    <h2>6. Events</h2>
+    <button id="eventBtn">Click Me</button>
+    <div class="output" id="output6"></div>
+
+    <h2>7. ES6 Features (let, const, template literals, destructuring, spread, classes, promises, async/await)</h2>
+    <button onclick="es6Demo()">Run Demo</button>
+    <div class="output" id="output7"></div>
+
+    <h2>8. Error Handling</h2>
+    <button onclick="errorDemo()">Run Demo</button>
+    <div class="output" id="output8"></div>
+
+    <h2>9. Timer Functions (setTimeout, setInterval)</h2>
+    <button onclick="timerDemo()">Run Demo</button>
+    <div class="output" id="output9"></div>
+
+    <h2>10. Local Storage</h2>
+    <button onclick="storageDemo()">Run Demo</button>
+    <div class="output" id="output10"></div>
+
+    <script>
+        // 1. Variables & Data Types
+        function variablesDemo() {
+            let a = 10;
+            const b = "Hello";
+            var c = true;
+            let d = null;
+            let e = undefined;
+            let f = Symbol("sym");
+            let g = { x: 1 };
+            let h = [1, 2, 3];
+            document.getElementById('output1').innerText =
+                `let a = ${a} (number)
+const b = "${b}" (string)
+var c = ${c} (boolean)
+let d = ${d} (null)
+let e = ${e} (undefined)
+let f = Symbol("sym") (symbol)
+let g = {x:1} (object)
+let h = [1,2,3] (array)`;
+        }
+
+        // 2. Functions
+        function functionsDemo() {
+            function add(x, y) { return x + y; }
+            const multiply = function (x, y) { return x * y; };
+            const subtract = (x, y) => x - y;
+            document.getElementById('output2').innerText =
+                `add(2,3) = ${add(2, 3)}
+multiply(2,3) = ${multiply(2, 3)}
+subtract(5,2) = ${subtract(5, 2)}`;
+        }
+
+        // 3. Control Structures
+        function controlDemo() {
+            let x = 5, result = '';
+            if (x > 3) result += "x > 3\n";
+            switch (x) {
+                case 5: result += "x is 5\n"; break;
+                default: result += "x is not 5\n";
+            }
+            for (let i = 0; i < 3; i++) result += `for loop i=${i}\n`;
+            let arr = [1, 2, 3];
+            arr.forEach(v => result += `forEach value=${v}\n`);
+            let i = 0;
+            while (i < 2) { result += `while i=${i}\n`; i++; }
+            document.getElementById('output3').innerText = result;
+        }
+
+        // 4. Objects & Arrays
+        function objectsDemo() {
+            let person = { name: "Alice", age: 25 };
+            let keys = Object.keys(person);
+            let values = Object.values(person);
+            let arr = [1, 2, 3];
+            let mapped = arr.map(x => x * 2);
+            document.getElementById('output4').innerText =
+                `person: ${JSON.stringify(person)}
+keys: ${keys}
+values: ${values}
+arr: ${arr}
+arr.map(x=>x*2): ${mapped}`;
+        }
+
+        // 5. DOM Manipulation
+        function domDemo() {
+            let demoDiv = document.createElement('div');
+            demoDiv.textContent = "This div was created by JavaScript!";
+            demoDiv.style.color = "green";
+            document.getElementById('output5').innerHTML = '';
+            document.getElementById('output5').appendChild(demoDiv);
+        }
+
+        // 6. Events
+        document.getElementById('eventBtn').addEventListener('click', function () {
+            document.getElementById('output6').innerText = "Button clicked! Event handled.";
+        });
+
+        // 7. ES6 Features
+        function es6Demo() {
+            let [a, b] = [1, 2];
+            let obj = { x: 10, y: 20 };
+            let { x, y } = obj;
+            let arr1 = [1, 2], arr2 = [3, 4];
+            let merged = [...arr1, ...arr2];
+            class Animal {
+                constructor(name) { this.name = name; }
+                speak() { return `${this.name} makes a sound.`; }
+            }
+            let dog = new Animal("Dog");
+            // Promise & async/await
+            function getData() {
+                return new Promise(resolve => setTimeout(() => resolve("Promise resolved!"), 500));
+            }
+            (async function () {
+                let promiseResult = await getData();
+                document.getElementById('output7').innerText =
+                    `Destructuring: a=${a}, b=${b}, x=${x}, y=${y}
+Spread: merged=[${merged}]
+Class: dog.speak() = ${dog.speak()}
+Promise/async: ${promiseResult}`;
+            })();
+        }
+
+        // 8. Error Handling
+        function errorDemo() {
+            try {
+                throw new Error("This is an error!");
+            } catch (e) {
+                document.getElementById('output8').innerText = `Caught error: ${e.message}`;
+            } finally {
+                // Optionally do cleanup
+            }
+        }
+
+        // 9. Timer Functions
+        function timerDemo() {
+            document.getElementById('output9').innerText = "Waiting 1 second...";
+            setTimeout(() => {
+                document.getElementById('output9').innerText = "setTimeout: 1 second passed!";
+                let count = 0;
+                let interval = setInterval(() => {
+                    count++;
+                    document.getElementById('output9').innerText += `\nsetInterval: count=${count}`;
+                    if (count === 3) clearInterval(interval);
+                }, 500);
+            }, 1000);
+        }
+
+        // 10. Local Storage
+        function storageDemo() {
+            localStorage.setItem('jsDemo', 'Hello Local Storage!');
+            let val = localStorage.getItem('jsDemo');
+            document.getElementById('output10').innerText = `Stored: ${val}`;
+        }
+
+      
+    </script>
+</div>
+<h2>11. Regular Expressions</h2>
+<button onclick="regexDemo()">Run Demo</button>
+<div class="output" id="output11"></div>
+
+<h2>12. Date & Time</h2>
+<button onclick="dateDemo()">Run Demo</button>
+<div class="output" id="output12"></div>
+
+<h2>13. Math Functions</h2>
+<button onclick="mathDemo()">Run Demo</button>
+<div class="output" id="output13"></div>
+
+<h2>14. JSON Methods</h2>
+<button onclick="jsonDemo()">Run Demo</button>
+<div class="output" id="output14"></div>
+
+<h2>15. Map & Set</h2>
+<button onclick="mapSetDemo()">Run Demo</button>
+<div class="output" id="output15"></div>
+
+<h2>16. Fetch API (AJAX)</h2>
+<button onclick="fetchDemo()">Run Demo</button>
+<div class="output" id="output16"></div>
+
+<script>
+    // 11. Regular Expressions
+    function regexDemo() {
+        let str = "The rain in SPAIN stays mainly in the plain";
+        let match = str.match(/ain/gi);
+        let replaced = str.replace(/ain/gi, "___");
+        document.getElementById('output11').innerText =
+            `Original: ${str}
+Match: ${match}
+Replaced: ${replaced}`;
+    }
+
+    // 12. Date & Time
+    function dateDemo() {
+        let now = new Date();
+        let iso = now.toISOString();
+        let local = now.toLocaleString();
+        document.getElementById('output12').innerText =
+            `Date: ${now}
+ISO: ${iso}
+Locale: ${local}`;
+    }
+
+    // 13. Math Functions
+    function mathDemo() {
+        let rand = Math.random();
+        let pow = Math.pow(2, 8);
+        let sqrt = Math.sqrt(16);
+        let max = Math.max(1, 5, 10);
+        document.getElementById('output13').innerText =
+            `Random: ${rand}
+2^8: ${pow}
+Sqrt(16): ${sqrt}
+Max(1,5,10): ${max}`;
+    }
+
+    // 14. JSON Methods
+    function jsonDemo() {
+        let obj = { name: "Bob", age: 30 };
+        let str = JSON.stringify(obj);
+        let parsed = JSON.parse(str);
+        document.getElementById('output14').innerText =
+            `Object: ${JSON.stringify(obj)}
+Stringified: ${str}
+Parsed: ${JSON.stringify(parsed)}`;
+    }
+
+    // 15. Map & Set
+    function mapSetDemo() {
+        let map = new Map();
+        map.set('a', 1);
+        map.set('b', 2);
+        let set = new Set([1, 2, 2, 3]);
+        document.getElementById('output15').innerText =
+            `Map: ${JSON.stringify(Array.from(map.entries()))}
+Set: ${JSON.stringify(Array.from(set))}`;
+    }
+
+    // 16. Fetch API (AJAX)
+    function fetchDemo() {
+        document.getElementById('output16').innerText = "Fetching JSON placeholder...";
+        fetch('https://jsonplaceholder.typicode.com/todos/1')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('output16').innerText =
+                    `Fetched: ${JSON.stringify(data)}`;
+            })
+            .catch(err => {
+                document.getElementById('output16').innerText =
+                    `Fetch error: ${err}`;
+            });
+    }
+</script>
+    <footer>
+        <p>&copy; 2023 JavaScript Learning Demo</p>
+    </footer>
+    <style>
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.8em;
+            color: #7f8c8d;
+        }
+    </style>
+</footer>
+
+</body>
+
+</html>
